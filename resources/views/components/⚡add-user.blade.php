@@ -85,8 +85,8 @@ new class extends Component {
 
     {{-- Add User Button --}}
     <button type="button" wire:click="openModal" 
-    class="btn-blue flex flex-row flex-nowrap rounded p-2">
-        <i data-lucide="user-plus" class="h-24px"></i>
+    class="btn-blue flex flex-row flex-nowrap gap-3.5 rounded p-2 pl-2.5 pr-5">
+        <i data-lucide="user-plus" class="h-20px"></i>
         Add User
     </button>
 

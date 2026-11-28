@@ -63,13 +63,13 @@ new class extends Component {
 <div class="flex flex-col card flex-2">
     <div>
         <div>
-            <h2>Live Sensor Readings</h2>
+            <h3>Live Sensor Readings</h3>
         </div>
         <div></div>
         <div></div>
     </div>
-    <div class="" wire:ignore>
-        <canvas id="myChart" style="height: 600px; width: 50vw;"></canvas>
+    <div class="h-full" wire:ignore>
+        <canvas id="myChart" style="height: 100%; width: 50vw;"></canvas>
     </div>
     @assets
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>

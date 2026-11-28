@@ -59,64 +59,46 @@ new class extends Component {
 ?>
 
 <div>
-    {{-- <div class=" flex flex-row justify-between  mb-2">
-        <div >
-            <h1 class=" text-2xl font-semibold">
-            Users
-        </h1>
-        <p>Manage system users and access</p>
-        </div>
-        <div>
-            <button wire:click="openAddUser"
-            class=" btn-blue flex flex-row flex-nowrap  rounded p-2.5">
-                <i data-lucide="plus" class="h-24px"></i>
-                Add Users
-            </button>
-        </div>
-    </div> --}}
-
     <div class="card p-5 w-full">
 
-        <div class="users-header flex flex-row flex-nowrap gap-5  w-full pb-4 pr-40">
-
+        <div class="users-header flex flex-row flex-nowrap justify-between items-center gap-5  w-full pb-4">
+            <h3>Devices List</h3>
             {{-- Search --}}
-            <div class="flex-6 flex flex-row  items-center gap-2.5 border h-8 rounded">
+            <div class="h-full flex justify-end gap-5">
+            <div class=" flex flex-row  items-center gap-2.5 border h-8 rounded">
                 <i data-lucide="search" class="h-24px"></i>
                 <input type="text" placeholder="Search devices..." wire:model.live.debounce.300ms="search"
                     class="w-full border-0 focus:border-transparent focus:outline-none">
             </div>
-
-
-            {{-- Active --}}
-            <div class="flex-1">
-                <select wire:model.live="active" class="h-8 border rounded">
-                    <option value="">All Status</option>
-                    <option value="1">Active</option>
-                    <option value="0">Inactive</option>
-                </select>
+            <livewire:add-device/>
             </div>
-
         </div>
 
 
         {{-- Users table --}}
 
-        <div class="users-table w-full">
+        <div class="users-table w-full overflow-x-auto">
 
             <table class="w-full text-left border border-gray-200 p-1.5">
 
                 <thead class="bg-gray-200 p-1.5">
-                    <tr class="p-1.5">
+                    <tr class="p-1.5 text-sm">
                         <th>Uid</th>
                         <th>Name</th>
                         <th>location</th>
-                        <th>Status</th>
+                        <th>
+                            <select wire:model.live="active" class="h-8 border rounded">
+                                <option value="">All Status</option>
+                                <option value="1">Active</option>
+                                <option value="0">Inactive</option>
+                            </select>
+                        </th>
                         <th>Created</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
 
-                <tbody class="p-1.5">
+                <tbody class="p-1.5 text-sm">
 
                     @forelse($this->devices as $device)
 

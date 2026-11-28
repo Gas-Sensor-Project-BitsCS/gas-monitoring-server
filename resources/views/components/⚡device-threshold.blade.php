@@ -101,11 +101,11 @@ new class extends Component
 };
 ?>
 
-<div class="flex justify-center flex-col gap-4" style="padding: 20px;">
+<div class="flex justify-center flex-col gap-4 p-5">
     <div>
-    <h1 class=" text-2xl font-semibold">
+    <h3 class=" font-semibold pt-2.5">
         Device Thresholds
-    </h1>
+    </h3>
     <p>Configure sensor threshold for each device</p>
     </div>
     @if ($successMessage)
@@ -115,7 +115,7 @@ new class extends Component
     @endif
 
     @if ($devices->isNotEmpty() && auth()->user()->role === 'admin')
-        <div class="card">
+        <div class="card text-sm">
         <div class="mb-6 w-1/3">
             <label class="mb-2 block font-medium">
                 Select Device
@@ -123,7 +123,7 @@ new class extends Component
 
             <select
                 wire:model.live="deviceId"
-                class="w-full rounded-xs border px-4 py-2 h-10"
+                class="w-full rounded-xs border px-4 py-2 h-8"
             >
                 @foreach ($devices as $device)
                     <option value="{{ $device->id }}">
@@ -138,9 +138,9 @@ new class extends Component
             <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
 
                 <div class="  p-5 shadow-sm">
-                    <h2 class="mb-2 text-lg font-semibold">
+                    <h3 class="mb-2  font-semibold">
                         Gas
-                    </h2>
+                    </h3>
 
                     <label class="mb-2 block text-sm">
                         Gas Threshold (ppm) High
@@ -172,9 +172,9 @@ new class extends Component
                 </div>
 
                 <div class=" p-5 shadow-sm">
-                    <h2 class="mb-2 text-lg font-semibold">
+                    <h3 class="mb-2 font-semibold">
                         Temperature
-                    </h2>
+                    </h3>
 
                     <label class="mb-2 block text-sm">
                         Temperature Threshold (°C) High
@@ -204,15 +204,16 @@ new class extends Component
                 </div>
 
                 <div class=" p-5 shadow-sm">
-                    <h2 class="mb-2 text-lg font-semibold">
+                    <h3 class="mb-2 font-semibold">
                         Humidity
-                    </h2>
+                    </h3>
 
                     <label class="mb-2 block text-sm">
                         Humidity Threshold (%) High
                     </label>
 
                     <input
+                        name="humidityThreshold"
                         type="number"
                         step="0.1"
                         min="0"
@@ -224,6 +225,7 @@ new class extends Component
                         Moderate
                     </label>
                     <input
+                        name="humidityModThreshold"
                         type="number"
                         step="0.1"
                         min="0"
@@ -246,7 +248,7 @@ new class extends Component
                     type="submit"
                     wire:loading.attr="disabled"
                     class="rounded-lg bg-blue-600 px-6 py-2.5 font-medium text-white
-                           hover:bg-blue-700 disabled:opacity-50 h-12"
+                           hover:bg-blue-700 disabled:opacity-50 h-10 text-center"
                 >
                     <span wire:loading.remove>
                         Save Thresholds
@@ -280,14 +282,14 @@ new class extends Component
 
     <div class="device-threshold-list card flex-1">
 
-        <h2>Latest Thresholds</h2>
+        <h3 class="p-2">Latest Thresholds</h3>
 
         @if(count($devices) > 0)
 
             <table class="w-full border border-gray-200">
 
                 <thead class="w-full bg-gray-200">
-                    <tr class="w-full">
+                    <tr class="w-full ">
                         {{-- <th>Device</th> --}}
                         <th>Device UID</th>
                         <th>Gas High</th>
@@ -300,7 +302,7 @@ new class extends Component
                     </tr>
                 </thead>
 
-                <tbody class="text-center">
+                <tbody class="text-center text-sm">
 
                     @foreach($devices as $device)
 

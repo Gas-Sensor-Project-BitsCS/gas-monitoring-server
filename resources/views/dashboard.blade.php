@@ -12,7 +12,7 @@
                         <p>Gas Level</p>
                     </div>
                     <div class="card-data">
-                        <h1 id="gas_value">{{ $readings?->gas_value ?? '0.0' }}</h1>
+                        <h2 id="gas_value">{{ $readings?->gas_value ?? '0.0' }}</h2>
                         <p>PPM</p>
                     </div>
 
@@ -32,7 +32,7 @@
                         <p>Temperature</p>
                     </div>
                     <div class="card-data">
-                        <h1 id="temperature">{{ $readings?->temperature ?? '0.0' }}</h1>
+                        <h2 id="temperature">{{ $readings?->temperature ?? '0.0' }}</h2>
                         <p>°C</p>
                     </div>
                     <p class="status-text" id="temp-level">Normal</p>
@@ -49,7 +49,6 @@
                             </g>
                         </g>
                     </svg>
-
                 </div>
             </div>
 
@@ -59,7 +58,7 @@
                         <p>Humidity</p>
                     </div>
                     <div class="card-data">
-                        <h1 id="humidity">{{ $readings?->humidity ?? '0.0' }}</h1>
+                        <h2 id="humidity">{{ $readings?->humidity ?? '0.0' }}</h2>
                         <p>%</p>
                     </div>
                     <p class="status-text" id="humidity-level">Normal</p>
@@ -76,7 +75,7 @@
                         <p>Device Status</p>
                     </div>
                     <div class="card-data">
-                        <h1 class="status-text" id="device-status">Offline</h1>
+                        <h2 class="status-text" id="device-status">Offline</h2>
                     </div>
                     <div class="info-last-div">
                         <p id="name">No device Found</p>
@@ -95,7 +94,7 @@
                         <p>Active Alerts</p>
                     </div>
                     <div class="card-data">
-                        <h1 class="status-text" id="active-alerts">0</h1>
+                        <h2 class="status-text" id="active-alerts">0</h2>
                     </div>
                     <div class="info-last-div">
                         <p>Unresolved Alerts</p>
@@ -122,7 +121,7 @@
                     <p>Recent Alerts</p>
                     <p class="card-title-right link">View All</p>
                 </div>
-                <div id="alert-container" >
+                <div id="alert-container" class="text-sm" >
 
                 </div>
             </div>

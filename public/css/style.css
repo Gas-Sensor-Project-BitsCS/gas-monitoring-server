@@ -103,9 +103,9 @@ body {
 
 .header{
     background-color: var(--bg-light);
-    height: 80px;
+    height: 60px;
     grid-area: navbar;
-    padding: 15px;
+    padding: 15px 10px 10px 10px;
     text-align: center;
     
 }
@@ -121,7 +121,7 @@ body {
 .sidebar{
     position: static;
     top:0;
-    padding:20px;
+    padding:10px;
     height: 100vh;
     background: var(--bg-sidebar);
     color:white;
@@ -153,7 +153,7 @@ body {
 }
 
 .sidebar>nav> a{
-    height:60px;
+    height:50px;
     width: 100%;
     text-decoration: none;
     color: inherit;
@@ -198,13 +198,13 @@ a:active{
 }
 
 .dashboard{
-    min-height: 100vh;
+    min-height: 100%;
     padding: 20px;
     color: var(--text);
     display: grid;
     gap: 1em;
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto 1fr;
+    /* grid-template-columns: 1fr; */
+    grid-template-rows: auto 1fr;
     grid-auto-flow: column;
     grid-template-areas: 
         "data "
@@ -242,8 +242,8 @@ a:active{
 .card{
     background-color: var(--bg-light);
     box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.1);
-    border-radius: 1em;
-    padding: 20px;
+    border-radius: 0.8rem;
+    padding: 10px;
     line-height: 1.5rem;
 }
 .card-title {
@@ -258,8 +258,8 @@ a:active{
     font-size: var(--fs-md);
 }
 .card-data{
-    margin-top: 20px;
-    margin-bottom: 20px;
+    margin-top: 10px;
+    margin-bottom: 10px;
     display: flex;
     align-items: baseline;
 }
@@ -283,9 +283,9 @@ a:active{
     width: 100%;
     flex-wrap: wrap;
 }
-.info-data>.card{
+/* .info-data>.card{
     flex-direction: column;
-}
+} */
 
 .alert-active{
     background-color: rgb(255 224 224);
@@ -366,8 +366,8 @@ a:active{
     color: rgb(255, 45, 45);
 }
 .card-icon{
-    height: 70px;
-    width: 70px;
+    height: 48px;
+    width: 48px;
     padding: 0;
     border-radius: 50%;
     display: flex;
@@ -375,8 +375,8 @@ a:active{
     justify-content: center;
     svg {
     stroke-width: 2px;
-    width: 50px;
-    height: 50px;
+    width: 32px;
+    height: 32px;
     }
 }
 .status-text{
@@ -389,7 +389,7 @@ a:active{
     }
     .status-text{
         color: green;
-    }
+    }  
 }
 .moderate{
     .card-icon{
@@ -445,7 +445,8 @@ a:active{
 }
 
 .text-s{
-    font-size: var(--small);
+    /* font-size: var(--small); */
+    font-size: 14px;
     color: var(--text-muted);
 }
 
@@ -478,5 +479,10 @@ a:active{
         font-size: 0.6rem;
         margin-left: 0;
     }
+    .text-s{
+    /* font-size: var(--small); */
+    font-size: 10px;
+    color: var(--text-muted);
+}
     
  }

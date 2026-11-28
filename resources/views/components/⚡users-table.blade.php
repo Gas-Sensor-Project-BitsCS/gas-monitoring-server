@@ -49,59 +49,59 @@ new class extends Component {
 
     <div class="card p-5 w-full">
 
-        <div class="users-header flex flex-row flex-nowrap gap-5  w-full pb-4 pr-40">
-
+        <div class="users-header flex justify-between items-center flex-row flex-nowrap gap-5  w-full pb-4">
+            <h3 class="">Users List</h3>
+            <div class="h-full flex justify-end gap-5">
             {{-- Search --}}
-            <div class="flex-6 flex flex-row  items-center gap-2.5 border h-8 rounded">
+            <div class=" flex flex-row  items-center gap-5 border rounded">
                 <i data-lucide="search" class="h-24px"></i>
                 <input type="text" placeholder="Search users..." wire:model.live.debounce.300ms="search"
                     class="w-full border-0 focus:border-transparent focus:outline-none">
             </div>
 
-            {{-- Role --}}
-            <div class="flex-1">
-                <select wire:model.live="role" class="h-8 border rounded">
-                    <option value="">All Roles</option>
-                    <option value="admin">Admin</option>
-                    <option value="user">User</option>
-                </select>
+            <livewire:add-user />
             </div>
-
-            {{-- Active --}}
-            <div class="flex-1">
-                <select wire:model.live="active" class="h-8 border rounded">
-                    <option value="">All Status</option>
-                    <option value="1">Active</option>
-                    <option value="0">Inactive</option>
-                </select>
-            </div>
-
         </div>
 
 
         {{-- Users table --}}
 
-        <div class="users-table w-full" wire:key="users-table-container"> 
+        <div class="users-table w-full overflow-x-auto" wire:key="users-table-container">
 
             <table class="w-full text-left border border-gray-200 p-1.5">
 
                 <thead class="bg-gray-200 p-1.5">
-                    <tr class="p-1.5">
+                    <tr class="p-1.5 text-sm">
                         <th>Name</th>
                         <th>Email</th>
-                        <th>Role</th>
-                        <th>Status</th>
+                        <th>
+                            <div class="flex-1">
+                                <select wire:model.live="role" class="h-8 border rounded">
+                                    <option value="">All Roles</option>
+                                    <option value="admin">Admin</option>
+                                    <option value="user">User</option>
+                                </select>
+                            </div>
+                        </th>
+                        <th>
+                            <div class="flex-1">
+                                <select wire:model.live="active" class="h-8 border rounded">
+                                    <option value="">All Status</option>
+                                    <option value="1">Active</option>
+                                    <option value="0">Inactive</option>
+                                </select>
+                            </div>
+                        </th>
                         <th>Created</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
 
-                <tbody class="p-1.5">
+                <tbody class="p-1.5 text-sm">
 
                     @forelse($this->users as $user)
 
-                        <tr wire:key="user-{{ $user->id }}"
-                            class="border border-gray-100 p-1.5">
+                        <tr wire:key="user-{{ $user->id }}" class="border border-gray-100 p-1.5">
 
                             <td>
                                 {{ $user->name }}
@@ -127,16 +127,11 @@ new class extends Component {
                                 {{ $user->created_at->format('d M Y') }}
                             </td>
                             <td>
-                                <button
-                                    type="button"
-                                    wire:click="toggleActive({{ $user->id }})"
-                                    class="m-2 p-1.5 rounded-xl text-blue-600 bg-blue-100 hover:bg-blue-200"
-                                >
+                                <button type="button" wire:click="toggleActive({{ $user->id }})"
+                                    class="m-2 p-1.5 rounded-xl text-blue-600 bg-blue-100 hover:bg-blue-200">
                                     {{ $user->is_active ? 'Deactivate' : 'Activate' }}
                                 </button>
-                                <button type="button"
-                                    wire:click="deleteUser({{ $user->id }})"
-                                >
+                                <button type="button" wire:click="deleteUser({{ $user->id }})">
                                     <i data-lucide="trash" class="text-red-400"></i>
                                 </button>
                             </td>
@@ -156,7 +151,7 @@ new class extends Component {
                 </tbody>
 
             </table>
-            <div class="mt-4 pt-2 wire:key="users-pagination"">
+            <div class="mt-4 pt-2 wire:key=" users-pagination"">
                 {{ $this->users->links() }}
             </div>
 

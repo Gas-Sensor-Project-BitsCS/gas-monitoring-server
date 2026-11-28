@@ -32,12 +32,12 @@ new class extends Component {
 };
 ?>
 
-<div class="p-5">
+<div class="p-5 pb-0">
 
-    <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg font-semibold">
+    <div class="flex flex-wrap items-center justify-between">
+        <h3 class="font-semibold">
             Sensor Monitoring
-        </h2>
+        </h3>
 
         <div>
             <label for="device-selector">
@@ -56,7 +56,7 @@ new class extends Component {
             <select id="device-selector" 
                 wire:model.live="selectedDeviceId"
                 @disabled($this->devices->isEmpty()) 
-                class="border rounded-lg p-2">
+                class="border rounded-lg p-2 text-sm ">
                 @foreach($this->devices as $device)
                     <option value="{{ $device->id }}">
                         {{ $device->uid }} {{ $device->name }}

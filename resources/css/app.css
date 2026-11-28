@@ -8,10 +8,18 @@ h1, h2, h3, h4, h5, h6 {
     /* font-size: inherit; */
     /* font-weight: inherit; */
 }
-
+p{
+    font-size: 14px;
+}
+p {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
 .btn-blue{
     background-color: oklch(62.3% 0.214 259.815);
     color: white;
+    align-items: center;
 }
 .btn-blue:hover{
     background-color: oklch(58.5% 0.233 277.117);
@@ -161,4 +169,16 @@ h1, h2, h3, h4, h5, h6 {
 
 .btn-secondary {
     background: #eee;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: 100%;
+  border: 1px solid #ddd;
+}
+
+th, td {
+  text-align: left;
+  padding: 8px;
 }

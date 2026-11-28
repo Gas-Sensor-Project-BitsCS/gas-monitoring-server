@@ -1,21 +1,22 @@
 @extends('layouts.app')
 @section('content')
+    <livewire:devices-stats/>
     <div class="p-5">
 
         {{-- Header --}}
-        <div class="page-header flex flex-row justify-between  mb-2">
+        {{-- <div class="page-header flex flex-row justify-between  mb-2"> --}}
 
-            <div>
+            {{-- <div>
                 <h1 class=" text-2xl font-semibold">
                     Devices
                 </h1>
                 <p>Manage system Devices and access</p>
-            </div>
-            <div>
+            </div> --}}
+            {{-- <div> --}}
                 {{-- Add User component --}}
-                <livewire:add-device />
+                {{-- <livewire:add-device />
             </div>
-        </div>
+        </div> --}}
 
 
         {{-- Users table --}}

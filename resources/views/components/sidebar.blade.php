@@ -3,14 +3,14 @@
         <div class="title">
             <img src="/images/fire-shield.svg" alt="logo" style="height:60px">
             <div style="padding-left: 15px;">
-                <h1>Gas Leak</h1>
+                <h2>Gas Leak</h2>
                 <p>Monitoring System</p>
             </div>
         </div>
         {{-- <hr style="width:100%; height:1px; color:blue;"> --}}
     </div>
 
-    <nav>
+    <nav class="text-sm">
         <a href="{{ route('dashboard') }}"
             wire:navigate
             wire:current="active">
