@@ -9,12 +9,9 @@
                 <h1 class=" text-2xl font-semibold">
                     Alerts
                 </h1>
-                <p>Manage system Devices and access</p>
+                <p>system and Devices alerts</p>
             </div>
-            <div>
-                {{-- Add User component --}}
-                {{-- <livewire:add-device /> --}}
-            </div>
+            
         </div>
 
 

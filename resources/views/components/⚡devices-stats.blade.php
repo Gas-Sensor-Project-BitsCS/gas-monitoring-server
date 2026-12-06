@@ -42,7 +42,7 @@ new class extends Component
             
             <div class="info ">
                 <h3 class="card-title pb-3">Total Devices</h3>
-                <h1 class="text-purple-700 pb-3">{{ number_format($this->stats['total']) }}</h1>
+                <h2 class="text-purple-700 pb-3">{{ number_format($this->stats['total']) }}</h2>
                 <p>All registered devices</p>
             </div>
             <div class="card-icon text-purple-700 bg-purple-100">
@@ -55,7 +55,7 @@ new class extends Component
             
             <div>
                 <h3 class="card-title pb-3">Online Devices</h3>
-                <h1 class="text-green-500 pb-3">{{ number_format($this->stats['online']) }}</h1>
+                <h2 class="text-green-500 pb-3">{{ number_format($this->stats['online']) }}</h2>
                 <p>Currently reporting</p>
             </div>
             <div class="card-icon text-green-500 bg-green-100">
@@ -68,7 +68,7 @@ new class extends Component
             
             <div class="Offline">
                 <h3 class="card-title pb-3">Offline Devices</h3>
-                <h1 class="text-red-500 pb-3">{{ number_format($this->stats['offline']) }}</h1>
+                <h2 class="text-red-500 pb-3">{{ number_format($this->stats['offline']) }}</h2>
                 <p>Not responding</p>
             </div>
             <div class="card-icon text-red-500 bg-red-100">
@@ -80,7 +80,7 @@ new class extends Component
         <div class="card shadow-s flex flex-row flex-1 justify-between">
             <div>
                 <h3 class="card-title pb-3">Readings Today</h3>
-                <h1 class="text-blue-600 pb-3">{{ number_format($this->stats['readings_today']) }}</h1>
+                <h2 class="text-blue-600 pb-3">{{ number_format($this->stats['readings_today']) }}</h2>
                 <p>Received today</p>
             </div>
             <div class="card-icon text-blue-600 bg-blue-100">
@@ -93,7 +93,7 @@ new class extends Component
 
             <div>
                 <h3 class="card-title pb-3">Total Readings</h3>
-                <h1 class="text-pink-500 pb-3">{{ number_format($this->stats['total_readings']) }}</h1>
+                <h2 class="text-pink-500 pb-3">{{ number_format($this->stats['total_readings']) }}</h2>
                 <p>All recorded readings</p>
             </div>
             <div class="card-icon text-pink-500 bg-pink-100">

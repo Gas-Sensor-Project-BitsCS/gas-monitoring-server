@@ -13,7 +13,7 @@ const levelMap = {
     1: "moderate",
     2: "high"
 };
-let Alerts = [];
+
 let gasCard, gasLevel, tempCard, tempLevel, humidityCard, humidityLevel, deviceCard;
 
 function initializeDashboardElements() {
@@ -156,47 +156,6 @@ window.resetDashboardToEmpty = function() {
     }
 };
 
-function fetchRecentAlerts() {
-    fetch('/api/alerts')
-        .then(response => response.json())
-        .then(data => {
-            if (!data || data.alerts === undefined) return;
-            Alerts = data.alerts.data;
-            let activeAlert = 0;
-            Alerts.forEach(alert => { if (alert.status === 'active') activeAlert++; });
-            const activeAlertsElem = document.getElementById('active-alerts');
-            if (activeAlertsElem) activeAlertsElem.textContent = `${activeAlert}`;
-            displayAlerts();
-        });
-}
-
-function displayAlerts() {
-    const container = document.getElementById('alert-container');
-    if (!container) return;
-    container.innerHTML = '';
-
-    Alerts.forEach(alert => {
-        const severityClass = alert.severity.toLowerCase();
-        const alertElement = document.createElement('div');
-        alertElement.innerHTML = `
-            <div class="alert ${alert.status === 'active' ? 'alert-active' : 'alert-resolved'} text-s"
-                 style="display:flex; flex-direction:row; align-items:center;justify-content: space-between; border-radius:5px">
-                <div class="icon ${severityClass}">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-triangle-alert">
-                        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path>
-                        <path d="M12 9v4"></path>
-                        <path d="M12 17h.01"></path>
-                    </svg>
-                </div>
-                <p>${alert.severity.toUpperCase()}<br>
-                Gas exceeded threshold</p>
-                <p class="text-s"><span class="status">${alert.status}</span></p>
-                <p><span>${new Date(alert.status === 'active' ? alert.triggered_at : alert.resolved_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' })}</span></p>
-            </div>
-        `;
-        container.appendChild(alertElement);
-    });
-}
 
 export async function fetchLatestData() {
     if (!selectedDeviceId) return;
@@ -231,21 +190,17 @@ export function initDashboard() {
 
     fetchDevice();
     fetchLatestData();
-    fetchRecentAlerts();
 }
 
 let deviceInterval;
-let alertInterval;
 
 function startDashboard() {
     initDashboard();
     deviceInterval = setInterval(fetchDevice, 5000);
-    alertInterval = setInterval(fetchRecentAlerts, 3000);
 }
 
 function stopDashboard() {
     clearInterval(deviceInterval);
-    clearInterval(alertInterval);
 }
 
 // Listen to device changes dispatched from Livewire view

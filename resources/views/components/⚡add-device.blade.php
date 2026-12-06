@@ -90,12 +90,12 @@ new class extends Component {
 
     {{-- Add Device Button --}}
     <button type="button" wire:click="openModal" 
-    class="btn-blue flex flex-row flex-nowrap rounded p-2">
+    class="btn-blue flex flex-row flex-nowrap rounded p-1">
         {{-- <i data-lucide="plus" class="h-24px"></i> --}}
         <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
         </svg>
-        Add Device
+        <p>Add Device</p>
     </button>
 
 
@@ -107,8 +107,8 @@ new class extends Component {
             <div class="modal">
 
                 <div class="modal-header">
-                    <div>
-                        <h2>Add Device</h2>
+                    <div class="font-">
+                        <h3>Add Device</h3>
                         <p>Create a new device.</p>
                     </div>
 
@@ -195,11 +195,11 @@ new class extends Component {
                     {{-- Actions --}}
                     <div class="modal-actions">
 
-                        <button type="button" wire:click="closeModal" class="btn-secondary">
+                        <button type="button" wire:click="closeModal" class="btn btn-secondary hover:text-red-500">
                             Cancel
                         </button>
 
-                        <button type="submit" class="btn-primary">
+                        <button type="submit" class="btn-blue btn-primary">
                             <i data-lucide="plus"></i>
                             Create Device
                         </button>

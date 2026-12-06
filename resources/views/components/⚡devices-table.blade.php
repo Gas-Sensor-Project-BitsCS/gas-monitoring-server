@@ -136,7 +136,7 @@ new class extends Component {
                                 >
                                     {{ $device->is_active ? 'Deactivate' : 'Activate' }}
                                 </button>
-                                <button type="button"
+                                <button type="button" class="h-3"
                                     wire:click="deleteDevice({{ $device->id }})"
                                 >
                                     <i data-lucide="trash" class="text-red-400"></i>

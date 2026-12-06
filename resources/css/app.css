@@ -26,6 +26,10 @@ p {
     transform: scale(1.05);
     transition: 0.2s ease-in-out;
 }
+.btn:hover{
+    transform: scale(1.05);
+    transition: 0.2s ease-in-out;
+}
 
 
 /* Add User Button */
@@ -180,5 +184,4 @@ table {
 
 th, td {
   text-align: left;
-  padding: 8px;
 }

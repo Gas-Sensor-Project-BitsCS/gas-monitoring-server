@@ -150,7 +150,7 @@ new class extends Component
                         type="number"
                         step="0.01"
                         wire:model="gasThreshold"
-                        class="w-full rounded border px-4 py-2 h-10"
+                        class="w-full rounded border px-4 py-2 h-8"
                     >
 
                     <label class="mb-2 block text-sm">
@@ -161,7 +161,7 @@ new class extends Component
                         type="number"
                         step="0.01"
                         wire:model="gasModThreshold"
-                        class="w-full rounded border px-4 py-2 h-10"
+                        class="w-full rounded border px-4 py-2 h-8"
                     >
 
                     @error('gasThreshold')
@@ -184,7 +184,7 @@ new class extends Component
                         type="number"
                         step="0.1"
                         wire:model="temperatureThreshold"
-                        class="w-full rounded border px-4 py-2 h-10"
+                        class="w-full rounded border px-4 py-2 h-8"
                     >
                     <label class="mb-2 block text-sm">
                         Moderate
@@ -193,7 +193,7 @@ new class extends Component
                         type="number"
                         step="0.1"
                         wire:model="temperatureModThreshold"
-                        class="w-full rounded border px-4 py-2 h-10"
+                        class="w-full rounded border px-4 py-2 h-8"
                     >
 
                     @error('temperatureThreshold')
@@ -219,7 +219,7 @@ new class extends Component
                         min="0"
                         max="100"
                         wire:model="humidityThreshold"
-                        class="w-full rounded border px-4 py-2 h-10"
+                        class="w-full rounded border px-4 py-2 h-8"
                     >
                     <label class="mb-2 block text-sm">
                         Moderate
@@ -231,7 +231,7 @@ new class extends Component
                         min="0"
                         max="100"
                         wire:model="humidityModThreshold"
-                        class="w-full rounded border px-4 py-2 h-10"
+                        class="w-full rounded border px-4 py-2 h-8"
                     >
 
                     @error('humidityThreshold')

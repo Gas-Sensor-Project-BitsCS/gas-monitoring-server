@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -6,48 +7,64 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        Schema::create('alerts', function (Blueprint $table) {
-            $table->id();
+        
+Schema::create('alerts', function (Blueprint $table) {
+    $table->id();
 
-            $table->foreignId('device_id')
-                ->constrained()
-                ->cascadeOnDelete();
+    $table->foreignId('device_id')
+        ->constrained()
+        ->cascadeOnDelete();
 
-            // $table->foreignId('sensor_reading_id')
-            //     ->constrained()
-            //     ->cascadeOnDelete();
+    $table->unsignedBigInteger('sensor_data_id')->nullable();
 
-            // $table->decimal('trigger_value', 10, 2);
-            // $table->decimal('threshold_value', 10, 2);
-            // $table->enum('alert_type', ['gas', 'temperature', 'humidity']);
-            $table->enum('severity', [
-                'critical',
-                'high', 
-                'moderate',
-            ]);
+    $table->string('alert_type');
+    // gas_threshold, temperature_threshold,
+    // humidity_threshold, device_offline, sensor_error
 
-            $table->enum('status', [
-                'active',
-                'resolved'
-            ])->default('active');
+    $table->string('sensor_type')->nullable();
+    // gas, temperature, humidity
 
-            $table->timestamp('triggered_at');
-            $table->timestamp('resolved_at')->nullable();
+    $table->decimal('measured_value', 10, 2)->nullable();
+    $table->decimal('threshold_value', 10, 2)->nullable();
 
-            // $table->timestamps();
-        });
+    $table->enum('severity', [
+        'critical',
+        'high',
+        'moderate',
+    ]);
+
+    $table->text('message')->nullable();
+
+    $table->enum('status', [
+        'active',
+        'acknowledged',
+        'resolved',
+    ])->default('active');
+
+    $table->timestamp('triggered_at');
+    $table->timestamp('last_triggered_at')->nullable();
+
+    $table->timestamp('acknowledged_at')->nullable();
+
+    $table->foreignId('acknowledged_by')
+        ->nullable()
+        ->constrained('users')
+        ->nullOnDelete();
+
+    $table->timestamp('resolved_at')->nullable();
+
+    $table->timestamps();
+
+    $table->index(['device_id', 'alert_type', 'status']);
+});
+
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('alerts');
+        
     }
 };

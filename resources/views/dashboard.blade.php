@@ -115,8 +115,9 @@
                 :device-id="$selectedDeviceId ?? 1" 
                 wire:key="chart-{{ $selectedDeviceId ?? 1 }}"
             />
-        
-            <div class="alert-card shadow-s flex-col">
+            
+            <livewire:recent-alerts />
+            {{-- <div class="alert-card shadow-s flex-col">
                 <div class="card-title mb-3.5">
                     <p>Recent Alerts</p>
                     <p class="card-title-right link">View All</p>
@@ -124,7 +125,7 @@
                 <div id="alert-container" class="text-sm" >
 
                 </div>
-            </div>
+            </div> --}}
             
         </div>
     </div>

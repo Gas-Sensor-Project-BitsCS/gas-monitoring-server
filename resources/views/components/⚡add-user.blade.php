@@ -85,7 +85,7 @@ new class extends Component {
 
     {{-- Add User Button --}}
     <button type="button" wire:click="openModal" 
-    class="btn-blue flex flex-row flex-nowrap gap-3.5 rounded p-2 pl-2.5 pr-5">
+    class="btn-blue flex flex-row flex-nowrap gap-3.5 rounded p-1 pl-2.5 pr-5">
         <i data-lucide="user-plus" class="h-20px"></i>
         Add User
     </button>
@@ -193,11 +193,12 @@ new class extends Component {
                     {{-- Actions --}}
                     <div class="modal-actions">
 
-                        <button type="button" wire:click="closeModal" class="btn-secondary">
+                        <button type="button" wire:click="closeModal" 
+                        class="btn-secondary bg-gray-500 hover:scale-105 hover:text-red-500 hover:transition-transform">
                             Cancel
                         </button>
 
-                        <button type="submit" class="btn-primary">
+                        <button type="submit" class="btn-blue btn-primary">
                             <i data-lucide="user-plus"></i>
                             Create User
                         </button>
