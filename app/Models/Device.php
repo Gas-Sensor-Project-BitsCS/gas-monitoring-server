@@ -79,4 +79,9 @@ class Device extends Model
     {
         return $this->hasMany(SensorData::class);
     }
+
+    public function mlPredictions()
+    {
+        return $this->hasMany(MlPrediction::class);
+    }
 }

@@ -2,6 +2,11 @@
 
 return [
 
+    // Ml Service token
+    'ml_service' => [
+        'token' => env('ML_SERVICE_TOKEN'),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Third Party Services

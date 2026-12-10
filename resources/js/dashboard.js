@@ -1,5 +1,6 @@
 // Dashboard.js
-window.selectedDeviceId = 1;
+let selectedDeviceId = 1;
+window.selectedDeviceId = selectedDeviceId;
 
 let gasHigh = 500;
 let tempHigh = 40;
@@ -203,6 +204,7 @@ function stopDashboard() {
     clearInterval(deviceInterval);
 }
 
+
 // Listen to device changes dispatched from Livewire view
 window.addEventListener('device-changed', async (event) => {
     const detail = event.detail;
@@ -212,6 +214,10 @@ window.addEventListener('device-changed', async (event) => {
     if (!newDeviceId || newDeviceId === selectedDeviceId) return;
 
     selectedDeviceId = newDeviceId;
+    window.selectedDeviceId = selectedDeviceId;
+    if (typeof window.resetMlPredictionCard === 'function') {
+        window.resetMlPredictionCard();
+    }
     console.log('Dashboard JS registered device change:', selectedDeviceId);
 
     await fetchDevice();

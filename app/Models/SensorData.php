@@ -24,4 +24,9 @@ class SensorData extends Model
     {
         return $this->belongsTo(Device::class);
     }
+
+    public function mlPrediction()
+    {
+        return $this->hasOne(MlPrediction::class);
+    }
 }

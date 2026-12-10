@@ -281,7 +281,7 @@ a:active{
     flex-direction: row;
     gap: 1em;
     width: 100%;
-    flex-wrap: wrap;
+    /* flex-wrap: wrap; */
 }
 /* .info-data>.card{
     flex-direction: column;

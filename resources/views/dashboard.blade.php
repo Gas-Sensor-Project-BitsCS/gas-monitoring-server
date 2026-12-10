@@ -3,7 +3,7 @@
     Dashboard
 @endsection
 @section('content')
-    <livewire:dashboard-sensors/>
+    <livewire:dashboard-sensors />
     <div class="dashboard" data-page="dashboard">
         <div class="sensor-data">
             <div class="gas-card card shadow-s" id="gas-card">
@@ -109,24 +109,54 @@
 
         </div>
         <div class="info-data">
-            {{-- <livewire:sensor-reading-chart
-            :device-id="1"/> --}}
-            <livewire:sensor-reading-chart 
-                :device-id="$selectedDeviceId ?? 1" 
-                wire:key="chart-{{ $selectedDeviceId ?? 1 }}"
-            />
-            
+            {{-- <livewire:sensor-reading-chart :device-id="1" /> --}}
+            <livewire:sensor-reading-chart :device-id="$selectedDeviceId ?? 1"
+                wire:key="chart-{{ $selectedDeviceId ?? 1 }}" />
+            <div class="flex flex-col gap-2.5">
             <livewire:recent-alerts />
-            {{-- <div class="alert-card shadow-s flex-col">
-                <div class="card-title mb-3.5">
-                    <p>Recent Alerts</p>
-                    <p class="card-title-right link">View All</p>
-                </div>
-                <div id="alert-container" class="text-sm" >
-
-                </div>
-            </div> --}}
             
+            <div class="ml-prediction-card shadow-s" id="ml-prediction-card">
+
+                <div class="card-title mb-3.5">
+                    <p>ML Prediction</p>
+                    <p class="card-title-right" id="ml-device-uid">Waiting for data</p>
+                </div>
+
+                <div class="ml-prediction-main">
+                    <div>
+                        <p class="ml-label">Latest Classification</p>
+                        <h2 id="ml-prediction" class="ml-status">Waiting...</h2>
+                    </div>
+
+                    <div class="ml-confidence">
+                        <p class="ml-label">Confidence</p>
+                        <h2 id="ml-confidence">--%</h2>
+                    </div>
+                </div>
+
+                <div class="ml-sensor-values">
+                    <div class="ml-sensor-item">
+                        <p>Gas (MQ2)</p>
+                        <h3 id="ml-gas-value">--</h3>
+                    </div>
+
+                    <div class="ml-sensor-item">
+                        <p>Temperature</p>
+                        <h3 id="ml-temperature">-- °C</h3>
+                    </div>
+
+                    <div class="ml-sensor-item">
+                        <p>Humidity</p>
+                        <h3 id="ml-humidity">--%</h3>
+                    </div>
+                </div>
+
+                <div class="ml-card-footer">
+                    <span id="ml-recorded-at">Waiting for first prediction</span>
+                </div>
+
+            </div>
+            </div>
         </div>
     </div>
 @endsection
